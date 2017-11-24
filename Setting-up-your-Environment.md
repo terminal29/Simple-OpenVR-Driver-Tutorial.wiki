@@ -22,6 +22,28 @@ You can also add whatever other libraries/apis you will be using now as well.
 
 Now we need to be able to test our driver and make sure it loads properly, check for any bugs, etc... SteamVR is very sensitive and will not start up without some sort of HMD connected so if you don't have a vive or a rift or some other compatible HMD we will need to use the supplied null driver.
 
-Install SteamVR if you haven't already, navigate to *C:/Program Files (x86)/Steam/config/* and open or create a file called *steamvr.vrsettings* with your choice of text editor. 
+Install SteamVR if you haven't already, navigate to *C:/Program Files (x86)/Steam/config/* and open or create a file called *steamvr.vrsettings* with your choice of text editor and paste the following in:
+
+```json
+{
+   "driver_null" : {
+      "enable" : true,
+      "id" : "Null Driver",
+      "renderHeight" : 1512,
+      "renderWidth" : 1344,
+      "secondsFromVsyncToPhotons" : 0.10000000149011612,
+      "serialNumber" : "Null 4711",
+      "windowHeight" : 480,
+      "windowWidth" : 640,
+      "windowX" : 100,
+      "windowY" : 100
+   },
+   "steamvr" : {
+      "forcedDriver" : "null",
+      "mirrorViewGeometry" : "0 0 320 240"
+   }
+}
+```
+Now when you open SteamVR you should see a window on your screen with two side by side images of the vr world.
 
 ...
