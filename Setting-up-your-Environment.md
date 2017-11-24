@@ -1,5 +1,3 @@
-# Setting up your Environment
-
 Clone the [OpenVR SDK](https://github.com/ValveSoftware/openvr/) into a folder that you will be using for libraries, my folder structure goes like:
 
 ExampleDriver
