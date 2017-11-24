@@ -1,1 +1,3 @@
-Welcome to the Simple-OpenVR-Driver-Tutorial wiki!
+# Table of Contents
+
+1. [[Setting up your Environment|Setting up your Environment]]
