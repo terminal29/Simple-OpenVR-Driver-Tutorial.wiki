@@ -229,6 +229,6 @@ driver example implements interfaces IServerTrackedDeviceProvider_004 IVRWatchdo
 Loaded server driver example (IServerTrackedDeviceProvider_004) from C:\Program Files (x86)\Steam\steamapps\common\SteamVR\drivers\example\bin\win64\driver_example.dll
 ```
 
-Ok so we have the base of our driver being loaded into SteamVR now. You can remove the __MessageBoxA__ from *dllmain.cpp* if you want as we have made sure our driver works, but if at any point you want to debug some stuff, you can use that function again. Just bear in mind that it does block the main thread while the window is open so if possible open the box on another thread and delete the thread when the box closes manually or by using a smart pointer.
+Ok so we have the base of our driver being loaded into SteamVR now. You can remove the __MessageBoxA__ from *dllmain.cpp* if you want as we have made sure our driver works, but if at any point you want to debug some stuff, you can use that function again. Just bear in mind that it does block the main thread while the window is open so if possible open the box on another thread.
 
 ### ~~[Tutorial 3 - Adding configuration to our driver](404)~~
