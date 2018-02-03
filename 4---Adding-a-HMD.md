@@ -245,6 +245,6 @@ void ServerDriver::RunFrame()
 	}
 }
 ```
-Finally, now that you have a HMD in your driver, you can remove the Null Driver from the steamvr.vrsettings "AlwaysActivate" property, and if everything worked correctly and your values were correct, you should see the vr monitor window with two controllers and one HMD and your secondary monitor should now be displaying either the gray void, or SteamVR Home depending on your settings.
+Finally, now that you have a HMD in your driver, you can remove the Null Driver from the steamvr.vrsettings "forcedDriver" property, and the "driver_null" property list, and if everything worked correctly and your values were correct, you should see the vr monitor window with two controllers and one HMD and your secondary monitor should now be displaying either the gray void, or SteamVR Home depending on your settings.
 
 That concludes the basic tutorial, I am planning to release some extra tutorials on adding dummy Vive trackers or how to render to your own window and bypass the compositor completely in the future, but if you have any other suggestions for things to add please make an issue and I'll take a look.
