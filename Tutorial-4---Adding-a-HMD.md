@@ -226,3 +226,25 @@ DriverPose_t test_pose = {0}; // From our existing controller setup
 	hmd = DummyHMD("dummy_hmd", test_pose);
 	VRServerDriverHost()->TrackedDeviceAdded("dummy_hmd", vr::TrackedDeviceClass_HMD, &hmd);
 
+...
+}
+```
+
+And to give our headset some up and down motion, in the *ServerDriver*'s __RunFrame__ function, we will add the following just under the __right_pose__ section:
+```cpp
+void ServerDriver::RunFrame()
+{
+...
+{
+		DriverPose_t hmd_pose = hmd.GetPose();
+		DriverPose_t hmd_previous = hmd_pose;
+		hmd_pose.vecPosition[1] = 0.5 * -std::sin(angle);
+		hmd_pose.vecVelocity[1] = (hmd_pose.vecPosition[1] - hmd_previous.vecPosition[1]) * 1000 / std::max((int)deltaTime.count(), 1);
+		hmd.updateHMDPose(hmd_pose);
+		VRServerDriverHost()->TrackedDevicePoseUpdated(hmd.getObjectID(), hmd.GetPose(), sizeof(DriverPose_t));
+	}
+}
+```
+Finally, now that you have a HMD in your driver, you can remove the Null Driver from the steamvr.vrsettings "AlwaysActivate" property, and if everything worked correctly and your values were correct, you should see the vr monitor window with two controllers and one HMD and your secondary monitor should now be displaying either the gray void, or SteamVR Home depending on your settings.
+
+That concludes the basic tutorial, I am planning to release some extra tutorials on adding dummy Vive trackers or how to render to your own window and bypass the compositor completely in the future, but if you have any other suggestions for things to add please make an issue and I'll take a look.
